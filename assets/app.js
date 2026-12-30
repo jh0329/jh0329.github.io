@@ -1,0 +1,5 @@
+const menu=document.querySelector('.menu'), nav=document.querySelector('.navlinks');
+if(menu&&nav)menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+const search=document.querySelector('#paper-search'), buttons=[...document.querySelectorAll('[data-filter]')], papers=[...document.querySelectorAll('.paper')], count=document.querySelector('#count');let selected='all';
+function filter(){const term=(search?.value||'').toLowerCase().trim();let visible=0;papers.forEach(p=>{const show=(selected==='all'||p.dataset.topic.split(' ').includes(selected))&&p.textContent.toLowerCase().includes(term);p.hidden=!show;if(show)visible++});if(count)count.textContent=visible+' publication'+(visible===1?'':'s')+' shown';}
+search?.addEventListener('input',filter);buttons.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;buttons.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});filter()}));if(search)filter();
